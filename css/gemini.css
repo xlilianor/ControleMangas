@@ -1,0 +1,237 @@
+    /* ==========================================================================
+    1. PALETA DE CORES E VARIÁVEIS GLOBAIS
+    ========================================================================== */
+    :root {
+    /* Tipografia */
+    --texto-principal: #1b281b;       /* Verde-musgo muito escuro para contraste */
+    --texto-secundario: #455740;      /* Verde suave para legendas e listas */
+    --texto-claro: #fbfbf7;           /* Tom linho/creme */
+
+    /* Cores Nobres e Acentos */
+    --ouro-destaque: #cf9b27;         /* Dourado para detalhes e hover */
+    --ouro-hover: #e5b33d;            /* Dourado mais brilhante */
+    --verde-folhagem: #24382c;        /* Verde profundo da identidade visual */
+    --marrom-madeira: #614023;        /* Tom madeira para títulos e molduras */
+
+    /* Cartões Translúcidos (Efeito de leitura sobre o papel de parede) */
+    --card-pergaminho: rgba(251, 248, 241, 0.93);
+    --borda-pergaminho: rgba(187, 162, 109, 0.45);
+    --sombra-card: rgba(23, 36, 28, 0.22);
+    }
+
+    /* ==========================================================================
+    2. ESTRUTURA GERAL E PLANO DE FUNDO
+    ========================================================================== */
+    * {
+    box-sizing: border-box;
+    }
+
+    body {
+    margin: 0;
+    padding: 30px 15px;
+    min-height: 100vh;
+    /* Fundo fixo cobrindo a tela (ajuste o caminho da sua imagem conforme necessário) */
+    background: #2b3a29 url('../img/papel_parede.jpg') no-repeat center center / cover fixed;
+    font-family: Garamond, 'Palatino Linotype', Palatino, 'Georgia', serif;
+    color: var(--texto-principal);
+    line-height: 1.6;
+    }
+
+    /* Painéis de conteúdo protegidos para garantir leitura limpa */
+    header, 
+    nav, 
+    main, 
+    footer,
+    ol, 
+    ul, 
+    dl, 
+    table {
+    background: var(--card-pergaminho);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    max-width: 820px;
+    margin: 25px auto;
+    padding: 25px 35px;
+    border-radius: 8px;
+    border: 1px solid var(--borda-pergaminho);
+    box-shadow: 0 8px 24px var(--sombra-card);
+    }
+
+    /* Linha divisória fina estilizada */
+    hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--ouro-destaque), transparent);
+    max-width: 820px;
+    margin: 20px auto;
+    }
+
+    /* ==========================================================================
+    3. TIPOGRAFIA MEDIEVAL NATIVA
+    ========================================================================== */
+    /* Título Principal com suporte à fonte gótica do Windows e serif clássica */
+    h1.importante {
+    font-family: 'Old English Text MT', 'Palatino Linotype', Garamond, serif;
+    font-size: 2.8rem;
+    font-weight: normal;
+    color: var(--verde-folhagem);
+    margin: 0 0 10px 0;
+    text-align: center;
+    }
+
+    /* Subtítulos de secções */
+    h2, h3 {
+    font-family: Garamond, 'Palatino Linotype', 'Georgia', serif;
+    color: var(--marrom-madeira);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 1.15rem;
+    border-bottom: 1px solid var(--borda-pergaminho);
+    padding-bottom: 6px;
+    margin-top: 0;
+    }
+
+    /* ==========================================================================
+    4. CABEÇALHO E CONTATOS
+    ========================================================================== */
+    header {
+    text-align: center;
+    }
+
+    header p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px 0 0 0;
+    color: var(--ouro-destaque);
+    }
+
+    header p img {
+    vertical-align: middle;
+    }
+
+    /* ==========================================================================
+    5. ANIMAÇÃO DE LINKS COM :HOVER (LINHA QUE SE EXPANDE)
+    ========================================================================== */
+    a {
+    color: var(--verde-folhagem);
+    text-decoration: none;
+    font-weight: bold;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 2px;
+    transition: color 0.3s ease;
+    }
+
+    a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: 0;
+    left: 50%;
+    background-color: var(--ouro-destaque);
+    transition: width 0.3s ease, left 0.3s ease;
+    }
+
+    a:hover {
+    color: var(--ouro-hover);
+    }
+
+    a:hover::after {
+    width: 100%;
+    left: 0;
+    }
+
+    /* Menu de Navegação */
+    nav {
+    text-align: center;
+    }
+
+    nav a {
+    margin: 0 15px;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    }
+
+    /* ==========================================================================
+    6. CONTEÚDO PRINCIPAL E IMAGEM DE ASSINATURA
+    ========================================================================== */
+    main p {
+    font-size: 1.15rem;
+    text-align: justify;
+    }
+
+    picture {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    }
+
+    picture img {
+    max-width: 100%;
+    height: auto;
+    }
+
+    /* ==========================================================================
+    7. LISTAS E TABELA
+    ========================================================================== */
+    ol, ul {
+    padding-left: 45px;
+    }
+
+    li {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+    }
+
+    dl dt {
+    color: var(--marrom-madeira);
+    font-size: 1.1rem;
+    margin-top: 10px;
+    }
+
+    dl dd {
+    margin-left: 20px;
+    color: var(--texto-secundario);
+    margin-bottom: 12px;
+    }
+
+    /* Tabela estilizada */
+    table {
+    border-collapse: collapse;
+    width: 100%;
+    }
+
+    caption {
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: var(--marrom-madeira);
+    }
+
+    th {
+    background-color: rgba(207, 155, 39, 0.18);
+    color: var(--verde-folhagem);
+    padding: 10px;
+    border: 1px solid var(--borda-pergaminho);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    }
+
+    td {
+    padding: 10px;
+    border: 1px solid var(--borda-pergaminho);
+    text-align: center;
+    }
+
+    /* ==========================================================================
+    8. RODAPÉ
+    ========================================================================== */
+    footer {
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--texto-secundario);
+    }
